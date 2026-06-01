@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jangkauan ATM dalam Radius 200 Meter di Dalam Area Mall</title>
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <!-- SIDEBAR PANEL -->
+        <aside class="sidebar">
+            <header class="sidebar-header">
+                <div class="logo-area">
+                    <i data-lucide="map-pin" class="logo-icon"></i>
+                    <h1>SG-WebGIS</h1>
+                </div>
+                <p class="subtitle">Jangkauan ATM dalam Radius 200 Meter di Dalam Area Mall</p>
+            </header>
+
+            <!-- 1. SEARCH FEATURE -->
+            <section class="card search-card">
+                <div class="card-title">
+                    <i data-lucide="search" class="card-icon"></i>
+                    <h2>Pencarian Lokasi</h2>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Cari ATM atau Mall..." autocomplete="off">
+                    <button class="clear-search-btn" id="clear-search-btn" style="display: none;">
+                        <i data-lucide="x"></i>
+                    </button>
+                </div>
+                <div class="search-results" id="search-results"></div>
+            </section>
+
+            <!-- 2. BUFFER RADIUS SETTING -->
+            <section class="card slider-card">
+                <div class="card-title">
+                    <i data-lucide="sliders" class="card-icon"></i>
+                    <h2>Pengaturan Jangkauan (Buffer)</h2>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-header">
+                        <span>Radius Jangkauan:</span>
+                        <span id="radius-val" class="radius-value">200 m</span>
+                    </div>
+                    <input type="range" id="buffer-slider" min="50" max="1000" step="50" value="200" class="custom-slider">
+                    <div class="slider-labels">
+                        <span>50m</span>
+                        <span>200m</span>
+                        <span>500m</span>
+                        <span>1000m</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. STATISTICS PANEL -->
+            <section class="card stats-card">
+                <div class="card-title">
+                    <i data-lucide="bar-chart-2" class="card-icon"></i>
+                    <h2>Panel Statistik</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-label">Total ATM</span>
+                        <span class="stat-number" id="stat-total-atm">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Mall</span>
+                        <span class="stat-number" id="stat-total-mall">-</span>
+                    </div>
+                    <div class="stat-item highlight-green">
+                        <span class="stat-label" id="label-atm-covered">ATM Dalam Buffer (≤200m)</span>
+                        <span class="stat-number" id="stat-atm-covered">-</span>
+                    </div>
+                    <div class="stat-item highlight-red">
+                        <span class="stat-label" id="label-atm-uncovered">ATM Di Luar Buffer</span>
+                        <span class="stat-number" id="stat-atm-uncovered">-</span>
+                    </div>
+                </div>
+                <!-- Dynamic progress bar for coverage -->
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <span>Persentase ATM Dalam Buffer</span>
+                        <span id="coverage-percentage">- %</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="coverage-progress" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3.5 DONUT CHART PANEL -->
+            <section class="card chart-card">
+                <div class="card-title">
+                    <i data-lucide="pie-chart" class="card-icon"></i>
+                    <h2>Visualisasi Keterjangkauan</h2>
+                </div>
+                <div class="chart-container">
+                    <canvas id="donut-chart"></canvas>
+                </div>
+            </section>
+
+            <!-- 4. GIS ANALYSIS SECTION -->
+            <section class="card info-card">
+                <div class="card-title">
+                    <i data-lucide="info" class="card-icon"></i>
+                    <h2>Analisis GIS</h2>
+                </div>
+                <p class="gis-desc">
+                    "Buffer 200 meter digunakan untuk mengetahui ATM yang berada dalam jangkauan berjalan kaki dari pusat perbelanjaan (Mall) di Singapore."
+                </p>
+                <p class="gis-detail">
+                    Penghitungan relasi spasial dilakukan secara dinamis menggunakan rumus geodesik Haversine presisi tinggi langsung di peramban Anda.
+                </p>
+            </section>
+
+            <!-- 5. LEGEND PANEL -->
+            <section class="card legend-card">
+                <div class="card-title">
+                    <i data-lucide="layers" class="card-icon"></i>
+                    <h2>Legenda Peta</h2>
+                </div>
+                <div class="legend-list">
+                    <div class="legend-item">
+                        <span class="legend-badge badge-atm-covered"></span>
+                        <span>ATM Dalam Buffer 200m</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-badge badge-atm-uncovered"></span>
+                        <span>ATM Di Luar Buffer 200m</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-badge badge-mall"></span>
+                        <span>Mall</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-badge badge-buffer"></span>
+                        <span>Buffer 200m (Transparan Merah)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-badge badge-boundary"></span>
+                        <span>Batas Wilayah Singapore</span>
+                    </div>
+                </div>
+            </section>
+        </aside>
+
+        <!-- MAP CONTAINER VIEWPORT -->
+        <main class="map-viewport">
+            <div id="map"></div>
+            
+            <!-- COORDINATE DISPLAY (HUD) -->
+            <div class="coordinates-hud" id="coordinates-hud">
+                <i data-lucide="mouse-pointer"></i>
+                <span id="coords-text">Menggerakkan mouse untuk melihat koordinat...</span>
+            </div>
+
+            <!-- HOME & FULLSCREEN BUTTONS -->
+            <div class="map-quick-actions">
+                <button class="action-btn" id="home-btn" title="Kembali ke Tampilan Awal">
+                    <i data-lucide="home"></i>
+                </button>
+                <button class="action-btn" id="fullscreen-btn" title="Layar Penuh">
+                    <i data-lucide="maximize"></i>
+                </button>
+            </div>
+        </main>
+        
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom WebGIS logic script -->
+    <script src="app.js"></script>
+</body>
+</html>

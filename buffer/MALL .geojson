@@ -1,0 +1,219 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-06-01T16:05:00Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/47345027",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housenumber": "6",
+        "addr:street": "Shenton Way",
+        "building": "yes",
+        "name": "OUE Downtown",
+        "office": "yes",
+        "old_name": "DBS Building",
+        "shop": "mall",
+        "start_date": "1974",
+        "wheelchair": "yes",
+        "wikidata": "Q5204421",
+        "wikimedia_commons": "Category:OUE Downtown",
+        "wikipedia": "en:OUE Downtown",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8486711,
+          1.2774025
+        ]
+      },
+      "id": "way/47345027"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/393100849",
+        "addr:city": "Singapore",
+        "addr:housenumber": "1",
+        "addr:postcode": "078881",
+        "addr:street": "Wallich Street",
+        "building": "yes",
+        "building:colour": "#546472",
+        "building:levels": "6",
+        "building:material": "glass",
+        "height": "30",
+        "name": "Guoco Tower",
+        "office": "yes",
+        "roof:colour": "#546472",
+        "shop": "mall",
+        "source": "Bing",
+        "start_date": "2016",
+        "wikidata": "Q28873239",
+        "wikimedia_commons": "Category:Guoco Tower",
+        "wikipedia": "en:Guoco Tower",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8454718,
+          1.2770148
+        ]
+      },
+      "id": "way/393100849"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/510901696",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housename": "Downtown Gallery",
+        "addr:housenumber": "6A",
+        "addr:postcode": "068815",
+        "addr:street": "Shenton Way",
+        "building": "retail",
+        "email": "concierge@downtowngallery.com.sg",
+        "height": "39",
+        "name": "Downtown Gallery",
+        "phone": "+65 65137727",
+        "roof:colour": "#777976",
+        "shop": "mall",
+        "start_date": "1974",
+        "website": "https://downtowngallery.com.sg/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8483666,
+          1.2769037
+        ]
+      },
+      "id": "way/510901696"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "way/1385980996",
+        "air_conditioning": "yes",
+        "landuse": "retail",
+        "layer": "-1",
+        "level": "-1",
+        "location": "underground",
+        "name": "Icon Link @ Club Street",
+        "shop": "mall",
+        "wheelchair": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.846816,
+          1.2831971
+        ]
+      },
+      "id": "way/1385980996"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1932121783",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housenumber": "100",
+        "addr:postcode": "058360",
+        "addr:street": "Upper Cross Street",
+        "air_conditioning": "yes",
+        "branch": "OG People's Park",
+        "email": "feedback@og.com.sg",
+        "name": "OG People's Park",
+        "opening_hours": "11:00-20:30",
+        "operator": "OG Private Limited",
+        "payment:alipay": "yes",
+        "payment:american_express": "yes",
+        "payment:cash": "yes",
+        "payment:coins": "yes",
+        "payment:contactless": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:mastercard": "yes",
+        "payment:notes": "yes",
+        "payment:visa": "yes",
+        "payment:wechat": "yes",
+        "second_hand": "no",
+        "shop": "department_store"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8431612,
+          1.2851945
+        ]
+      },
+      "id": "node/1932121783"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/1932121785",
+        "name": "Yue Hwa",
+        "shop": "department_store",
+        "wikidata": "Q4534246",
+        "wikimedia_commons": "Category:Yue Hwa Building, Singapore",
+        "wikipedia": "en:Yue Hwa Building"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8435035,
+          1.2849331
+        ]
+      },
+      "id": "node/1932121785"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/3756833796",
+        "name": "myCK",
+        "shop": "department_store"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8426258,
+          1.2828826
+        ]
+      },
+      "id": "node/3756833796"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/10914432040",
+        "addr:city": "Singapore",
+        "addr:housenumber": "336 #02-300",
+        "addr:postcode": "050336",
+        "addr:street": "Smith Street New Bridge Centre",
+        "level": "1",
+        "name": "Da You (Chinatown) Departmental Store Pte Ltd 大有超級百貨（私人）有限公司",
+        "opening_hours": "Sa-Th 10:00-21:00; Fr 10:00-20:00",
+        "phone": "+65 62203256",
+        "shop": "department_store"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8426765,
+          1.2829501
+        ]
+      },
+      "id": "node/10914432040"
+    }
+  ]
+}

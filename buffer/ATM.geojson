@@ -1,0 +1,489 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-06-01T16:08:01Z",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4264443069",
+        "amenity": "atm",
+        "cash_in": "no",
+        "operator": "Posb"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.843739,
+          1.281556
+        ]
+      },
+      "id": "node/4264443069"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4643088292",
+        "amenity": "atm",
+        "opening_hours": "24/7",
+        "operator": "OCBC & DBS"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8468847,
+          1.2797018
+        ]
+      },
+      "id": "node/4643088292"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4755695931",
+        "amenity": "atm",
+        "level": "0"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8427756,
+          1.2829942
+        ]
+      },
+      "id": "node/4755695931"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4755785222",
+        "amenity": "atm",
+        "level": "0",
+        "operator": "OCBC"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8433519,
+          1.2838004
+        ]
+      },
+      "id": "node/4755785222"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869131454",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:postcode": "50336",
+        "addr:street": "No.336 Smith Street",
+        "amenity": "atm",
+        "branch": "New Bridge Centre",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8427974,
+          1.282929
+        ]
+      },
+      "id": "node/4869131454"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869131481",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housenumber": "137",
+        "addr:postcode": "049965",
+        "addr:street": "Amoy Street",
+        "amenity": "atm",
+        "branch": "Far East Square",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.848385,
+          1.283405
+        ]
+      },
+      "id": "node/4869131481"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869131493",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housename": "Chinatown Point",
+        "addr:housenumber": "133",
+        "addr:postcode": "059413",
+        "addr:street": "New Bridge Road",
+        "addr:unit": "#02-K1",
+        "amenity": "atm",
+        "branch": "Chinatown Point",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.84505,
+          1.28534
+        ]
+      },
+      "id": "node/4869131493"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869133237",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housenumber": "150",
+        "addr:postcode": "058727",
+        "addr:street": "South Bridge Road",
+        "amenity": "atm",
+        "branch": "South Bridge Road - Fook Hai Building",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.846525,
+          1.284889
+        ]
+      },
+      "id": "node/4869133237"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869133299",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housenumber": "32",
+        "addr:postcode": "050032",
+        "addr:street": "New Market Road",
+        "addr:unit": "#01-K3",
+        "amenity": "atm",
+        "branch": "Peoples Park Food Centre",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8426018,
+          1.2851531
+        ]
+      },
+      "id": "node/4869133299"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869133301",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housenumber": "101",
+        "addr:postcode": "058357",
+        "addr:street": "Upper Cross St",
+        "addr:unit": "#01-27",
+        "amenity": "atm",
+        "branch": "People's Park Centre",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.843794,
+          1.2855544
+        ]
+      },
+      "id": "node/4869133301"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869133315",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housenumber": "300",
+        "addr:postcode": "059816",
+        "addr:street": "Eu Tong Sen Street",
+        "amenity": "atm",
+        "branch": "Outram Park MRT Station (NEL)",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.83928,
+          1.28111
+        ]
+      },
+      "id": "node/4869133315"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869133622",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housename": "OCBC Centre",
+        "addr:housenumber": "65",
+        "addr:postcode": "049513",
+        "addr:street": "Chulia Street",
+        "addr:unit": "#01-00",
+        "amenity": "atm",
+        "branch": "OCBC Centre",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.84907,
+          1.285026
+        ]
+      },
+      "id": "node/4869133622"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869133638",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housename": "Lucky Chinatown",
+        "addr:housenumber": "211",
+        "addr:postcode": "059432",
+        "addr:street": "New Bridge Road",
+        "addr:unit": "#01-06/07",
+        "amenity": "atm",
+        "branch": "New Bridge Road - Cheers",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8434279,
+          1.2839089
+        ]
+      },
+      "id": "node/4869133638"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869133647",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housenumber": "1",
+        "addr:postcode": "069184",
+        "addr:street": "Kadayanallur Street",
+        "amenity": "atm",
+        "branch": "Maxwell Hawker Centre",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.844828,
+          1.279787
+        ]
+      },
+      "id": "node/4869133647"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869134137",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housenumber": "1",
+        "addr:postcode": "048659",
+        "addr:street": "Pickering Street",
+        "addr:unit": "#01-00",
+        "amenity": "atm",
+        "branch": "Great Eastern Centre",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8477087,
+          1.2850781
+        ]
+      },
+      "id": "node/4869134137"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869134189",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housename": "Chinatown Point",
+        "addr:housenumber": "133",
+        "addr:postcode": "059413",
+        "addr:street": "New Bridge Road",
+        "amenity": "atm",
+        "branch": "Chinatown Point - FairPrice",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.84626,
+          1.28557
+        ]
+      },
+      "id": "node/4869134189"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/4869134190",
+        "addr:city": "Singapore",
+        "addr:country": "SG",
+        "addr:housenumber": "151",
+        "addr:postcode": "59443",
+        "addr:street": "New Bridge Road",
+        "amenity": "atm",
+        "branch": "Chinatown MRT Station",
+        "brand": "UOB",
+        "brand:en": "UOB",
+        "brand:wikidata": "Q2064074",
+        "brand:zh": "大华银行",
+        "operator": "UOB",
+        "operator:wikidata": "Q2064074"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.84338,
+          1.28444
+        ]
+      },
+      "id": "node/4869134190"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5721635582",
+        "amenity": "atm",
+        "operator": "POSB"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8435061,
+          1.2824103
+        ]
+      },
+      "id": "node/5721635582"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/5721635583",
+        "amenity": "atm",
+        "operator": "POSB"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.843482,
+          1.2824344
+        ]
+      },
+      "id": "node/5721635583"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "@id": "node/11935120738",
+        "amenity": "atm",
+        "brand": "OCBC Bank",
+        "brand:wikidata": "Q2042423",
+        "brand:zh": "华侨银行",
+        "check_date": "2024-05-23",
+        "level": "0",
+        "operator": "OCBC Bank",
+        "operator:wikidata": "Q2042423"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          103.8476161,
+          1.2849044
+        ]
+      },
+      "id": "node/11935120738"
+    }
+  ]
+}

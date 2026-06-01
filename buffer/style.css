@@ -1,0 +1,763 @@
+/* ==========================================
+   SG WEBGIS DASHBOARD SYSTEM STYLESHEET
+   Aesthetics: Sleek Midnight Navy Glassmorphism
+   ========================================== */
+
+/* 1. INITIAL VARIABLES & THEMES */
+:root {
+    --bg-main: #060913;
+    --bg-sidebar: #0b111e;
+    --bg-card: rgba(15, 23, 42, 0.65);
+    --bg-card-hover: rgba(23, 37, 72, 0.75);
+    
+    --border-glass: rgba(255, 255, 255, 0.06);
+    --border-glass-focus: rgba(0, 242, 254, 0.3);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --accent-red: #ff4d4d;
+    --accent-yellow: #ffd700;
+    --accent-teal: #00f2fe;
+    
+    --shadow-main: rgba(0, 0, 0, 0.4);
+    --shadow-glow: rgba(0, 242, 254, 0.15);
+    
+    --transition-speed: 0.3s;
+}
+
+/* 2. BASE RESET & SCROLLBAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Custom Scrollbar for Sidebar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* 3. LAYOUT GRID */
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+}
+
+/* SIDEBAR STYLING */
+.sidebar {
+    width: 380px;
+    min-width: 380px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-glass);
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    overflow-y: auto;
+    z-index: 10;
+    box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar-header {
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-glass);
+    padding-bottom: 1rem;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo-icon {
+    color: var(--accent-red);
+    width: 28px;
+    height: 28px;
+    filter: drop-shadow(0 0 6px rgba(255, 77, 77, 0.6));
+}
+
+.logo-area h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+/* 4. PREMIUM CARD TEMPLATE */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 1.1rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px var(--shadow-main);
+    transition: all var(--transition-speed) ease;
+}
+
+.card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-2px);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.85rem;
+}
+
+.card-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--accent-teal);
+}
+
+.card-title h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--text-primary);
+}
+
+/* 5. SEARCH ENGINE UI */
+.search-box {
+    display: flex;
+    position: relative;
+    align-items: center;
+}
+
+.search-box input {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    padding: 0.65rem 2.5rem 0.65rem 0.85rem;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    transition: all var(--transition-speed) ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--accent-teal);
+    box-shadow: 0 0 10px var(--shadow-glow);
+}
+
+.clear-search-btn {
+    position: absolute;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clear-search-btn:hover {
+    color: var(--text-primary);
+}
+
+.clear-search-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.search-results {
+    margin-top: 0.5rem;
+    max-height: 180px;
+    overflow-y: auto;
+    border-radius: 8px;
+    background: rgba(10, 15, 30, 0.95);
+    border: 1px solid var(--border-glass);
+    display: none;
+}
+
+.search-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    transition: background var(--transition-speed);
+}
+
+.search-item:last-child {
+    border-bottom: none;
+}
+
+.search-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.search-item-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.search-item-icon.atm {
+    color: var(--accent-red);
+}
+
+.search-item-icon.mall {
+    color: var(--accent-yellow);
+}
+
+.search-item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-item-name {
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.search-item-meta {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    margin-top: 0.1rem;
+}
+
+/* 6. SLIDER DECORATION */
+.slider-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.radius-value {
+    color: var(--accent-teal);
+    font-weight: 600;
+}
+
+.custom-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    outline: none;
+    transition: background 0.3s;
+}
+
+.custom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-teal);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+    transition: transform 0.1s;
+}
+
+.custom-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+/* 7. DYNAMIC STATS PANEL */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.stat-item {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-number {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-item.highlight-red .stat-number {
+    color: var(--accent-red);
+}
+
+.stat-item.highlight-teal .stat-number {
+    color: var(--accent-teal);
+}
+
+.stat-item.highlight-green .stat-number {
+    color: #22c55e;
+}
+
+/* Coverage progress bar */
+.progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.progress-header span:last-child {
+    font-weight: 600;
+    color: var(--accent-teal);
+}
+
+.progress-track {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #00c6ff, #00f2fe);
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+    transition: width 0.5s ease-out;
+}
+
+/* 8. ACADEMIC DETAILS */
+.gis-desc {
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    line-height: 1.4;
+    font-style: italic;
+    background: rgba(255, 77, 77, 0.05);
+    border-left: 3px solid var(--accent-red);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 0.5rem;
+}
+
+.gis-detail {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* 9. LEGEND WIDGET */
+.legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.legend-badge {
+    width: 18px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.badge-atm-covered {
+    background-color: #22c55e;
+    box-shadow: 0 0 6px rgba(34, 197, 94, 0.7);
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+}
+
+.badge-atm-uncovered {
+    background-color: var(--accent-red);
+    box-shadow: 0 0 6px rgba(255, 77, 77, 0.7);
+    border-radius: 50%;
+    width: 12px;
+    height: 12px;
+}
+
+.badge-mall {
+    background-color: var(--accent-yellow);
+    box-shadow: 0 0 6px rgba(255, 215, 0, 0.7);
+    width: 12px;
+    height: 12px;
+    clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+}
+
+.badge-buffer {
+    background-color: rgba(255, 77, 77, 0.25);
+    border: 1px solid var(--accent-red);
+}
+
+.badge-boundary {
+    background-color: rgba(30, 41, 59, 0.3);
+    border: 1.5px dashed #00f2fe;
+}
+
+/* 10. MAP COMPONENT VIEWPORT */
+.map-viewport {
+    flex: 1;
+    height: 100vh;
+    position: relative;
+    background-color: #0c101a;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* CUSTOM POPUP DESIGN */
+.leaflet-popup-content-wrapper {
+    background: rgba(10, 15, 30, 0.95) !important;
+    border: 1px solid var(--border-glass) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    color: var(--text-primary) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5) !important;
+    padding: 0.2rem !important;
+}
+
+.leaflet-popup-tip {
+    background: rgba(10, 15, 30, 0.95) !important;
+    border: 1px solid var(--border-glass) !important;
+}
+
+.leaflet-popup-close-button {
+    color: var(--text-secondary) !important;
+    top: 6px !important;
+    right: 6px !important;
+}
+
+.leaflet-popup-close-button:hover {
+    color: var(--text-primary) !important;
+}
+
+.gis-popup {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    padding: 0.25rem;
+}
+
+.gis-popup h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.gis-popup h3.atm-pop { color: var(--accent-red); }
+.gis-popup h3.mall-pop { color: var(--accent-yellow); }
+
+.gis-popup p {
+    margin-bottom: 0.2rem;
+    color: var(--text-secondary);
+}
+
+.gis-popup strong {
+    color: var(--text-primary);
+}
+
+/* COORDINATE DISPLAY ON SCREEN BOTTOM LEFT */
+.coordinates-hud {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    z-index: 1000;
+    background: rgba(8, 12, 24, 0.85);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    pointer-events: none;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.coordinates-hud svg {
+    width: 14px;
+    height: 14px;
+    color: var(--accent-teal);
+}
+
+/* QUICK FLOATING ACTIONS TOP RIGHT */
+.map-quick-actions {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(10, 16, 30, 0.9);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 8px;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: all var(--transition-speed) ease;
+}
+
+.action-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-teal);
+    transform: scale(1.05);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+}
+
+.action-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Custom Marker Styling class for pulsating ATM marker */
+.atm-pulsating-icon {
+    background: var(--accent-red);
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 rgba(255, 77, 77, 0.4);
+    animation: pulse-red 2s infinite;
+}
+
+.atm-covered-icon {
+    background: #22c55e;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 0 0 rgba(34, 197, 94, 0.4);
+    animation: pulse-green 2s infinite;
+}
+
+@keyframes pulse-red {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 77, 77, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 77, 77, 0);
+    }
+}
+
+@keyframes pulse-green {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+/* 10.5 ACCESSIBILITY CHARTS, BADGES & POPUP CONTROLS */
+.chart-container {
+    position: relative;
+    height: 180px;
+    width: 100%;
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    width: 100%;
+}
+
+.popup-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text-primary) !important;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    border-radius: 6px;
+    transition: all var(--transition-speed) ease;
+    cursor: pointer;
+}
+
+.popup-btn:hover {
+    background: rgba(0, 242, 254, 0.12) !important;
+    border-color: var(--accent-teal);
+    transform: translateY(-1px);
+    box-shadow: 0 0 8px rgba(0, 242, 254, 0.25);
+}
+
+.popup-btn.website-btn:hover {
+    border-color: var(--accent-teal);
+}
+
+.popup-btn.maps-btn:hover {
+    border-color: var(--accent-yellow);
+}
+
+.popup-btn.route-btn:hover {
+    border-color: var(--accent-red);
+}
+
+.popup-btn svg {
+    width: 13px !important;
+    height: 13px !important;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin-top: 0.4rem;
+    width: fit-content;
+}
+
+.status-badge.covered {
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.status-badge.uncovered {
+    background: rgba(255, 77, 77, 0.12);
+    color: var(--accent-red);
+    border: 1px solid rgba(255, 77, 77, 0.3);
+}
+
+/* 11. FULL RESPONSIVE SYSTEM STACK (MOBILE SUPPORT) */
+@media (max-width: 768px) {
+    .dashboard-container {
+        flex-direction: column-reverse;
+    }
+    
+    .sidebar {
+        width: 100vw;
+        height: 45vh;
+        min-width: 100vw;
+        border-right: none;
+        border-top: 1px solid var(--border-glass);
+        box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.5);
+        padding: 1.25rem;
+    }
+    
+    .map-viewport {
+        height: 55vh;
+        width: 100vw;
+    }
+    
+    .coordinates-hud {
+        bottom: 1rem;
+        left: 1rem;
+        padding: 0.4rem 0.75rem;
+    }
+    
+    .map-quick-actions {
+        top: 1rem;
+        right: 1rem;
+    }
+}
